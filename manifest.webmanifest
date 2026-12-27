@@ -1,0 +1,10 @@
+{
+  "name": "OSTEM Physics Learning Lab",
+  "short_name": "OSTEM",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101827",
+  "theme_color": "#101827",
+  "description": "An offline-friendly physics learning lab for secondary students.",
+  "icons": []
+}

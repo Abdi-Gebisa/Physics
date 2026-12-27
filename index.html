@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="OSTEM is an offline-friendly physics learning lab for secondary students.">
+  <title>OSTEM | Physics Learning Lab</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://pyscript.net/releases/2025.3.1/core.js"></script>
+  <script defer src="app.js"></script>
+  <script type="py" src="main.py" config="pyscript.toml"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">O</span><span>OSTEM<small>PHYSICS LEARNING LAB</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+  <nav id="mainNav">
+    <a href="#home">Home</a><a href="#lab">Virtual Lab</a><a href="#tutor">Physics Tutor</a>
+    <a href="#practice">EUEE Practice</a><a href="#challenges">Challenges</a><a href="#notebook">Lab Notes</a>
+    <a href="#formulas">Formula Reference</a><a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow">LEARN BY TESTING IDEAS</p>
+    <h1>Physics makes more sense<br><span>when you explore it.</span></h1>
+    <p>OSTEM is a simple virtual physics lab for students. Change a value, make a prediction, run an experiment and explain what you notice.</p>
+    <div class="hero-actions"><a class="button primary" href="#lab">Start exploring</a><a class="button quiet" href="#practice">Practice for EUEE</a></div>
+    <p class="small-note">Designed for mobile learning and limited internet access.</p>
+  </div>
+  <div class="hero-card">
+    <div class="orbit">✦</div><p class="eyebrow">YOUR NEXT EXPERIMENT</p><h2>Predict first.<br>Discover next.</h2>
+    <p>Good science begins with a question, not with an answer.</p>
+    <div class="mini-line"><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<section class="section" id="lab">
+  <div class="section-heading"><div><p class="eyebrow">01 / VIRTUAL LABORATORY</p><h2>Choose an experiment</h2></div><p>Read the situation and make your prediction before revealing the results.</p></div>
+  <div class="lab-layout">
+    <aside class="experiment-list">
+      <button class="experiment-tab active" data-exp="projectile"><b>01</b><span>Projectile motion<small>Mechanics</small></span></button>
+      <button class="experiment-tab" data-exp="newton"><b>02</b><span>Newton's second law<small>Mechanics</small></span></button>
+      <button class="experiment-tab" data-exp="refraction"><b>03</b><span>Refraction of light<small>Optics</small></span></button>
+      <button class="experiment-tab" data-exp="waves"><b>04</b><span>Wave behaviour<small>Waves</small></span></button>
+      <button class="experiment-tab" data-exp="circuit"><b>05</b><span>Simple circuit<small>Electricity & magnetism</small></span></button>
+    </aside>
+    <div class="experiment-panel">
+      <div class="experiment-top"><div><p class="eyebrow" id="expCategory">MECHANICS</p><h3 id="expTitle">Projectile motion</h3></div><span class="status-pill">INTERACTIVE EXPERIMENT</span></div>
+      <p id="expSituation" class="situation">A ball is launched at an angle. How will changing the angle affect its path?</p>
+      <div class="prediction-box">
+        <div><span class="step-number">1</span><b>Think before you run it</b></div>
+        <p id="predictionPrompt">If the launch speed stays the same, what do you think happens to the range as the angle approaches 45°?</p>
+        <textarea id="prediction" rows="2" placeholder="Write your prediction in your own words..."></textarea>
+      </div>
+      <div class="controls" id="controls"></div>
+      <div class="simulation-wrap">
+        <div class="simulation-head"><b>Experiment view</b><span id="simLabel">Waiting for your experiment</span></div>
+        <div id="simulation" class="simulation"><div class="empty-state"><span>↗</span><b>Your experiment is ready</b><small>Set the values, make a prediction, then run it.</small></div></div>
+      </div>
+      <div class="action-row">
+        <button class="button primary" id="runExperiment">Run experiment</button>
+        <button class="button result-button" id="showResults" disabled>See results</button>
+        <button class="button quiet" id="resetExperiment">Reset</button>
+      </div>
+      <div id="resultPanel" class="result-panel hidden" aria-live="polite"></div>
+      <div id="reflectionPanel" class="reflection-panel hidden">
+        <h4>Think about what happened</h4><p id="reflectionQuestion"></p>
+        <label for="reflectionAnswer">Your explanation</label><textarea id="reflectionAnswer" rows="3" placeholder="Explain the result using a physics idea..."></textarea>
+        <button class="button secondary" id="saveReflection">Save to lab notes</button>
+        <p id="saveMessage" class="small-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft-section" id="tutor">
+  <div class="section-heading"><div><p class="eyebrow">02 / PHYSICS TUTOR</p><h2>Make sense of a topic</h2></div><p>Choose a topic for a short explanation and a useful starting point.</p></div>
+  <div class="topic-grid">
+    <button class="topic-card" data-topic="kinematics"><span>01</span><b>Kinematics</b><small>Position, velocity and acceleration</small></button>
+    <button class="topic-card" data-topic="forces"><span>02</span><b>Forces</b><small>Newton's laws and motion</small></button>
+    <button class="topic-card" data-topic="optics"><span>03</span><b>Optics</b><small>Reflection and refraction</small></button>
+    <button class="topic-card" data-topic="electricity"><span>04</span><b>Electricity</b><small>Current, voltage and resistance</small></button>
+  </div>
+  <div class="tutor-answer" id="tutorAnswer"><p class="eyebrow">TOPIC NOTES</p><p>Select a topic above to begin.</p></div>
+</section>
+
+<section class="section" id="practice">
+  <div class="section-heading"><div><p class="eyebrow">03 / EXAM PREPARATION</p><h2>EUEE practice</h2></div><p>Try a question first. Check your answer and read the explanation.</p></div>
+  <div class="practice-card">
+    <div class="practice-meta"><span id="questionCount">QUESTION 1</span><span>PHYSICS</span></div>
+    <h3 id="questionText">A body starts from rest and accelerates uniformly...</h3>
+    <div id="answerOptions" class="answer-options"></div>
+    <div class="practice-actions"><button class="button primary" id="checkAnswer">Check answer</button><button class="button quiet" id="nextQuestion">Next question →</button></div>
+    <div id="answerFeedback" class="feedback hidden"></div>
+  </div>
+</section>
+
+<section class="section soft-section" id="challenges">
+  <div class="section-heading"><div><p class="eyebrow">04 / LEARNING CHALLENGES</p><h2>Small investigations</h2></div><p>Use what you know to explain something you can observe in everyday life.</p></div>
+  <div class="challenge-grid">
+    <article class="challenge-card"><span class="challenge-tag">MECHANICS</span><h3>Why does a passenger lean forward?</h3><p>Think about what happens to a moving body when a vehicle stops suddenly.</p><details><summary>Open a hint</summary><p>Consider inertia and Newton's first law. What does the body tend to keep doing?</p></details></article>
+    <article class="challenge-card"><span class="challenge-tag">OPTICS</span><h3>Why does a spoon look bent in water?</h3><p>Describe what happens to light as it passes between water and air.</p><details><summary>Open a hint</summary><p>Think about the change in speed and direction of light at a boundary.</p></details></article>
+    <article class="challenge-card"><span class="challenge-tag">ELECTRICITY</span><h3>What changes when bulbs are connected in parallel?</h3><p>Compare how current and voltage behave in a parallel circuit.</p><details><summary>Open a hint</summary><p>Each branch has the same potential difference as the source.</p></details></article>
+  </div>
+</section>
+
+<section class="section" id="notebook">
+  <div class="section-heading"><div><p class="eyebrow">05 / YOUR WORK</p><h2>Laboratory notebook</h2></div><p>Keep a record of what you asked, tested and learned.</p></div>
+  <div class="notebook-grid">
+    <div class="notebook-form">
+      <label>Experiment title<input id="noteTitle" placeholder="e.g. Projectile motion"></label>
+      <label>Objective<textarea id="noteObjective" rows="2" placeholder="What did you want to investigate?"></textarea></label>
+      <label>Observations<textarea id="noteObservations" rows="3" placeholder="What did you observe?"></textarea></label>
+      <label>Conclusion<textarea id="noteConclusion" rows="3" placeholder="What did you learn?"></textarea></label>
+      <button class="button primary" id="downloadNote">Download lab report (.txt)</button>
+      <p class="small-note">Your notes are prepared on this device. No account is needed.</p>
+    </div>
+    <div class="notebook-side"><div class="notebook-icon">▤</div><h3>A good lab note is honest.</h3><p>Write what you actually observed, including results that were different from your prediction. That is part of learning science.</p><div id="savedEntries" class="saved-entries">Your saved reflections will appear here.</div></div>
+  </div>
+</section>
+
+<section class="section soft-section" id="formulas">
+  <div class="section-heading"><div><p class="eyebrow">06 / QUICK REFERENCE</p><h2>Formula reference & calculator</h2></div><p>Use these relationships to support your work, not replace your reasoning.</p></div>
+  <div class="formula-grid">
+    <article><b>Motion</b><p>v = u + at</p><p>s = ut + ½at²</p><p>v² = u² + 2as</p></article>
+    <article><b>Forces & energy</b><p>F = ma</p><p>W = mg</p><p>KE = ½mv²</p></article>
+    <article><b>Waves & optics</b><p>v = fλ</p><p>n₁ sin θ₁ = n₂ sin θ₂</p><p>1/f = 1/u + 1/v</p></article>
+    <article><b>Electricity</b><p>V = IR</p><p>P = VI</p><p>Q = It</p></article>
+  </div>
+  <div class="calculator">
+    <div><p class="eyebrow">SIMPLE CALCULATOR</p><h3>Calculate a value</h3><p class="small-note">Select a relationship and enter the values you know.</p></div>
+    <div class="calc-controls"><select id="calcFormula"><option value="ohm">Ohm's law: I = V / R</option><option value="force">Newton's law: F = m × a</option><option value="ke">Kinetic energy: KE = ½mv²</option></select><input id="calcA" type="number" step="any" placeholder="First value"><input id="calcB" type="number" step="any" placeholder="Second value"><button class="button primary" id="calculate">Calculate</button><p id="calcResult" class="calc-result">Your result will appear here.</p></div>
+  </div>
+</section>
+
+<section class="section about-section" id="about">
+  <div><p class="eyebrow">07 / ABOUT OSTEM</p><h2>Built to make physics easier to explore.</h2></div>
+  <div><p>OSTEM is a student-focused virtual physics laboratory. It is being developed to help secondary-school learners understand physics through simple experiments, practice questions and personal investigation notes.</p><p>The aim is to keep learning accessible on ordinary phones, including places where internet access is not always reliable.</p><p class="small-note">Made as an independent learning project.</p></div>
+</section>
+</main>
+<footer><a class="brand" href="#home"><span class="brand-mark">O</span><span>OSTEM<small>PHYSICS LEARNING LAB</small></span></a><p>Explore carefully. Question your results. Keep learning.</p><span id="offlineStatus">Checking app status…</span></footer>
+</body>
+</html>
